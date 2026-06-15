@@ -19,6 +19,12 @@ class Config:
     MYSQL_DATABASE = os.getenv('MYSQL_DATABASE', 'excel_data_db')
     MYSQL_USER = os.getenv('MYSQL_USER', 'root')
     MYSQL_PASSWORD = os.getenv('MYSQL_PASSWORD', '')
+
+
+    MONGO_HOST = os.getenv('MONGO_HOST', 'localhost')
+    MONGO_PORT = int(os.getenv('MONGO_PORT', '27017'))
+    MONGO_DATABASE = os.getenv('MONGO_DATABASE', 'excel_data_db')
+
     
     @property
     def PG_CONFIG(self):
@@ -38,4 +44,11 @@ class Config:
             'database': self.MYSQL_DATABASE,
             'user': self.MYSQL_USER,
             'password': self.MYSQL_PASSWORD
+        }
+    
+    @property
+    def MONGO_CONFIG(self):
+        return {
+        'host': self.MONGO_HOST,
+        'port': self.MONGO_PORT
         }
