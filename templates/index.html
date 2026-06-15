@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel to Database Pipeline</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Excel to Database Pipeline</h1>
+        
+        <!-- Database Selection -->
+        <div class="db-selector">
+            <h3>Select Database:</h3>
+            <label>
+                <input type="checkbox" value="postgresql" checked>
+            </label>
+            <label>
+                <input type="checkbox" value="mysql" checked> 
+            </label>
+            <label>
+                <input type="checkbox" value="mongodb"> 
+            </label>
+        </div>
+        
+        <!-- Upload Section -->
+        <div class="upload-section">
+            <h3>Upload Excel/CSV File</h3>
+            <form id="uploadForm" enctype="multipart/form-data">
+                <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" required>
+                <input type="text" id="tableName" placeholder="Table name (optional)">
+                <button type="submit">Upload</button>
+            </form>
+            <div id="uploadResult"></div>
+        </div>
+        
+        <!-- View Data Section -->
+        <div class="view-section">
+            <h3>View Data</h3>
+            <div class="view-controls">
+                <select id="viewDatabase">
+                    <option value="postgresql">PostgreSQL</option>
+                    <option value="mysql">MySQL</option>
+                    <option value="mongodb">MongoDB</option>
+                </select>
+                <select id="viewTable">
+                    <option value="">Select table</option>
+                </select>
+                <button onclick="loadTableData()">Load Data</button>
+            </div>
+            <div id="dataView"></div>
+        </div>
+    </div>
+    
+    <script src="/static/script.js"></script>
+</body>
+</html>
